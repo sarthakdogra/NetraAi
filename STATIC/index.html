@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netra AI - Accessible Currency Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">👁️ NETRA AI</h1>
+            <p class="tagline">Accessible Currency Detection for Everyone</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Camera Feed -->
+            <div class="camera-section">
+                <div class="camera-container">
+                    <img id="cameraFeed" src="" alt="Camera feed" class="camera-feed">
+                    <div class="camera-overlay">
+                        <div class="focus-frame"></div>
+                    </div>
+                </div>
+                <p class="camera-instruction">Position currency note with number band visible</p>
+            </div>
+
+            <!-- Result Display -->
+            <div class="result-section">
+                <div id="resultDisplay" class="result-display" role="status" aria-live="polite">
+                    Ready to detect currency
+                </div>
+                <div id="confidenceBar" class="confidence-bar">
+                    <div class="confidence-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button id="detectBtn" class="btn btn-primary" aria-label="Detect currency from camera">
+                    <span class="btn-icon">🔍</span>
+                    Detect Currency
+                </button>
+                
+                <button id="calibrateBtn" class="btn btn-secondary" aria-label="Calibrate color detection">
+                    <span class="btn-icon">⚙️</span>
+                    Calibrate
+                </button>
+                
+                <button id="helpBtn" class="btn btn-info" aria-label="Get help and instructions">
+                    <span class="btn-icon">❓</span>
+                    Help
+                </button>
+                
+                <button id="speakBtn" class="btn btn-accent" aria-label="Repeat last result">
+                    <span class="btn-icon">🔊</span>
+                    Speak Result
+                </button>
+                <button id="micBtn" class="btn btn-accent" aria-label="Start Voice Command">
+    <span class="btn-icon">🎙️</span>
+    Voice Command
+</button>
+
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div id="statusText" class="status-text">System Ready</div>
+                <div class="connection-indicator" id="connectionStatus">
+                    <span class="indicator-dot"></span>
+                    Connected
+                </div>
+            </div>
+        </main>
+
+        <!-- Accessibility Features -->
+        <div class="accessibility-panel" id="accessibilityPanel">
+            <button class="accessibility-toggle" aria-label="Toggle accessibility options">♿</button>
+            <div class="accessibility-options">
+                <label class="toggle-option">
+                    <input type="checkbox" id="highContrast"> High Contrast
+                </label>
+                <label class="toggle-option">
+                    <input type="checkbox" id="largeText"> Large Text
+                </label>
+                <label class="toggle-option">
+                    <input type="checkbox" id="autoSpeak" checked> Auto Speak
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

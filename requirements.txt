@@ -1,0 +1,17 @@
+# Netra AI — Requirements
+# Install with: pip install -r requirements.txt
+
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+websockets>=12.0
+
+# Vision
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.40.0
+Pillow>=10.0.0
+ultralytics>=8.2.0
+easyocr>=1.7.0
+
+# OpenCV
+opencv-python>=4.9.0

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Netra AI — Vision Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- Connection overlay -->
+<div id="conn-overlay">
+  <div class="spinner"></div>
+  <div id="conn-msg">Connecting to Netra AI…</div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <div class="logo-eye">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </div>
+    <div class="logo-text">NETRA<span>AI</span></div>
+  </div>
+
+  <div class="header-right">
+    <button id="btn-audio" class="status-pill" style="cursor:pointer; background:var(--surface); border:1px solid var(--accent); color:var(--text); font-weight:bold;">
+      🔇 Enable Audio
+    </button>
+    <div class="status-pill">
+      <div class="dot" id="ws-dot"></div>
+      <span id="ws-label">Disconnected</span>
+    </div>
+    <div class="status-pill">
+      <div class="dot on"></div>
+      <span>CAM</span>
+    </div>
+    <div class="status-pill" title="Next auto-scan in">
+      <span style="color:var(--muted)">NEXT</span>
+      <span id="timer-display">5s</span>
+    </div>
+  </div>
+</header>
+
+<!-- Main -->
+<main>
+
+  <!-- Camera Feed -->
+  <section class="feed-panel">
+    <div class="panel-header">
+      <span class="label">LIVE FEED</span>
+      <span id="frame-ts">—</span>
+    </div>
+    <div class="feed-wrapper" id="feed-wrapper">
+      <div class="bracket tl"></div>
+      <div class="bracket tr"></div>
+      <div class="bracket bl"></div>
+      <div class="bracket br"></div>
+
+      <div class="no-feed" id="no-feed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="7" width="15" height="10" rx="2"/>
+          <path d="M17 10l4-2v8l-4-2"/>
+          <line x1="2" y1="2" x2="22" y2="22"/>
+        </svg>
+        Awaiting frame…
+      </div>
+
+      <div style="position:relative; width:100%; height:100%; display:flex; justify-content:center; align-items:center;">
+        <img id="camera-img" src="/video_feed" alt="Camera Feed" style="position:absolute; width:100%; height:100%; object-fit:contain;" />
+        <canvas id="overlay-canvas" style="position:absolute; width:100%; height:100%; pointer-events:none;"></canvas>
+      </div>
+      <div id="scan-overlay"></div>
+    </div>
+  </section>
+
+  <!-- Side Panel -->
+  <aside class="side">
+
+    <!-- Description -->
+    <div class="desc-card">
+      <div class="card-title">Scene Description</div>
+      <div id="description-text" class="loading">Waiting for first analysis…</div>
+    </div>
+
+    <!-- Objects -->
+    <div class="objects-card">
+      <div class="card-title">Detected Objects</div>
+      <div id="objects-list">
+        <span class="obj-tag" style="opacity:.35">—</span>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-card">
+      <div class="progress-meta">
+        <span>Auto-scan interval: 5s (or on scene change)</span>
+        <span id="next-label">NEXT IN <span id="countdown">5</span>s</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Analyze button -->
+    <button class="btn-analyze" id="btn-analyze">⚡ Analyze Now</button>
+
+    <!-- History -->
+    <div class="history-card" id="history-feed">
+      <div class="card-title" style="margin-bottom:12px">Analysis History</div>
+      <div id="history-list"></div>
+    </div>
+
+  </aside>
+</main>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Scripts -->
+<script src="/static/overlay.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

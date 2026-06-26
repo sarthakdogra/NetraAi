@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+.env
+
+Currency Data/
+Indian currency dataset v1/
+models/
+yolov8m.pt
+yolov8n.pt
+currency_cnn_model.h5
+*.pt
+*.h5
+*.jpg
